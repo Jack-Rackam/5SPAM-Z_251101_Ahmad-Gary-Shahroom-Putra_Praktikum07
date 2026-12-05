@@ -1,0 +1,12 @@
+Pertanyaan 1: mengapa service token tidak disimpan di SharedPreferences?
+
+Pertanyaan 2: mengapa email member yang sama boleh dipakai dua mahasiswa, tetapi tidak boleh dua
+kali pada satu mahasiswa?
+
+Pertanyaan 3: apa yang terjadi pada APK yang sudah dibangun bila service token dirotasi?
+
+Jawaban 1: Service token bersifat rahasia dan sensitif. Menyimpannya di SharedPreferences (file XML lokal) berisiko keamanan jika perangkat diakses orang lain. Token ini disimpan di gradle.properties (luar repository) agar tidak tertanam permanen di kode sumber.
+
+Jawaban 2: Email member unik hanya dalam satu akun mahasiswa (user_id). Dua mahasiswa berbeda boleh memiliki email member yang sama, tetapi satu mahasiswa tidak boleh mendaftarkan dua member dengan email identik di akunnya sendiri.
+
+Jawaban 3: APK akan gagal registrasi (mendapat error HTTP 401). Hal ini karena nilai token lama yang tertanam di BuildConfig saat build sudah tidak valid setelah rotasi, sehingga aplikasi harus di-build ulang dengan token baru.
